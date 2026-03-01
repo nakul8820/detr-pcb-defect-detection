@@ -74,7 +74,7 @@ git init
 git add .
 git commit -m "Initial commit: DETR PCB Defect Detection project"
 git branch -M main
-git remote add origin https://github.com/nakul8820/detr-pcb-defect-detection.git
+git remote add origin https://github.com/nakul8820/detr-pcb-defect-detection
 git push -u origin main
 ```
 
