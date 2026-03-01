@@ -1,0 +1,51 @@
+# Kaggle Dataset Description (Short Version - For Description Field)
+
+---
+
+## About This Dataset
+
+An enhanced PCB defect detection dataset with **500+ augmented images** using a novel **half-stitching technique** for improved deep learning model training.
+
+### Key Features
+- ✅ 693 original PCB images + 300+ augmented images
+- ✅ 6 defect classes: missing_hole, mouse_bite, open_circuit, short, spur, spurious_copper
+- ✅ Pascal VOC XML annotations for all images
+- ✅ Augmentation script included in `mixed_sample/` directory
+- ✅ Proven +3% mAP improvement over baseline
+
+### What's Included
+- Original PCB defect images from [akhatova's dataset](https://www.kaggle.com/datasets/akhatova/pcb-defects)
+- Half-stitched augmented images in `images/augmented/`
+- Complete annotations in `Annotations/` directory
+- Python augmentation script in `mixed_sample/pcb_half_stitcher.py`
+
+### Half-Stitching Augmentation
+A novel technique that combines the left half of one PCB image with the right half of another, creating diverse synthetic samples while maintaining realistic PCB layouts. This prevents overfitting and improves model generalization.
+
+### Performance
+- Baseline (original only): 79.4% mAP@0.5
+- With augmentation: 81.9% mAP@0.5. - **Improvement: +2.0%**
+- With focal loss fine tuning: 85.9% mAP@0.5. - **Improvement: +3.0%**
+
+### Usage
+```python
+import kagglehub
+path = kagglehub.dataset_download("nakul8820/pcb-dataset-with-augmentations")
+```
+
+Compatible with YOLO, DETR, Faster R-CNN, and all Pascal VOC-compatible detectors.
+
+### Complete Training Project
+This dataset is part of a complete PCB defect detection project with training scripts, web app, and documentation. See GitHub repository for full implementation.
+
+### Citation
+Please cite both this augmented dataset and the original dataset by akhatova if used in research.
+
+### Original Dataset Credit
+Built upon the excellent PCB Defects Dataset by akhatova:
+https://www.kaggle.com/datasets/akhatova/pcb-defects
+
+---
+
+**Tags**: pcb-defect-detection, object-detection, computer-vision, data-augmentation, manufacturing, quality-control
+

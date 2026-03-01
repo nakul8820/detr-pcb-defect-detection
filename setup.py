@@ -1,0 +1,36 @@
+from setuptools import setup, find_packages
+
+setup(
+    name="detr-pcb-defect-detection",
+    version="1.0.0",
+    author="Nakul Patel",
+    author_email="patelnakul36@gmail.com",
+    description="PCB Defect Detection using Deformable DETR",
+    long_description=open("README.md").read(),
+    long_description_content_type="text/markdown",
+    url="https://github.com/yourusername/detr-pcb-defect-detection",
+    packages=find_packages(),
+    classifiers=[
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "License :: OSI Approved :: MIT License",
+        "Operating System :: OS Independent",
+        "Topic :: Scientific/Engineering :: Artificial Intelligence",
+        "Topic :: Scientific/Engineering :: Image Recognition",
+    ],
+    python_requires=">=3.8",
+    install_requires=[
+        "torch>=2.0.0",
+        "torchvision>=0.15.0",
+        "transformers>=4.30.0",
+        "albumentations>=1.3.0",
+        "opencv-python>=4.8.0",
+        "scikit-learn>=1.3.0",
+        "matplotlib>=3.7.0",
+        "tqdm>=4.65.0",
+        "numpy>=1.24.0",
+        "Pillow>=10.0.0",
+    ],
+)

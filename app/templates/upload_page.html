@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Upload PCB IMAGE</title>
+        <style>
+            
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <button class="logout-btn" onclick="logout()">Logout</button>
+            <h1>📸 Upload PCB Image for Defect Detection</h1>
+
+            <div class="upload-area">
+                <p> Click the button below to select a PCB images</p>
+                <input type="file" id="fileInput" accept="images/*" onchange="handleFileSelect(event)">
+                <label for="fileInput" class="upload-btn">Choose Image</label>
+                <p id="dileName" style="margin-top: 10px; color: #666;"></p>
+            </div>
+
+            <img id="preview" class="preview" alt="Preview">
+            <button id="detect-btn" class="upload-btn" onclick="detectDefects()" style="display: none; margin: 20px auto; display: block;">
+                Detect Defects
+            </button>
+            <div id="results" class="results"></div>
+        </div>
+        
+        <script>
+            let selectedFile = null;
+
+            function handlefileSelect(event){
+                selectedFile = event.target.files[0];
+                documern.getElementById('fileName').textContent = 'Selected: ' +selecteFile.name;
+
+                // show preview
+                const preview = document.getElementById('previre');
+                preview.src = URL.createObjectURL(selectedFile);
+                preview.style.display = 'block';
+
+                //show detect button
+                document.getElementByID('detect-btn').style.display = 'block';
+            }
+            
+            async function detectDefects() {
+                const session_id = localStorage.getItem('session_id');
+                if (!session_id) {
+                    alert('Please login first');
+                    window.location.href= '/login-page';
+                    return;
+                }
+
+                if (!selectedFile) {
+                    alert('{Please select an image first!}');
+                    return;
+                }
+
+                // Create form data with image
+                const formData = new FormData();
+                formData.append('file',selectedFile);
+                formData.append('session_id', session_id);
+
+                try{
+                    // Show loading message
+                    document.getElementById('results').innerHTML = '<p>Detectimg Defects...<p>';
+                    document.getElementById('results').style.display = 'block';
+
+                    //Send request to server 
+                    const response = await fetch('/predict',{
+                        method: POST,
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        displayResults(data);
+                    } else {
+                        document.getElementById('results').innerHTML = '<p style="color: red;"> Error: ' +data.detail +'</p>';
+                    }
+                } catch (error) {
+                    document.getElementById('results').innerHTML = '<p style="color: red;""> Connection error: ' +error.message +'</p>';
+                }
+            }
+            function displatResults(data) {
+                const resultDiv = document.getElementById('results');
+                let html = '<h3> Detection Results</h3>';
+                html += '<p><strong>Image:</strong>' + data.filename + '</p';
+                html += '<p><strong>Number of Defects found:</strong>' +data.num_defects +'</p>';
+
+                if (data.defects.length > 0) {
+                    html += '<h4>Defects:</h4>';
+                    data.defects.forEach((defecr, index) => {
+                        html += '<div class="defect-item">';
+                        html += '<strong> Defect ' +(indec +1 ) + ':</strong>' +defect.class + '<br>';
+                        html += '<strong> Confidence: </strong>' + (defect.confidence *100).toFixed(2) + '%<br>';
+                        html += '<strong> Boumding Box:</strong> ['+ defect.bbox.join(',') + ']';
+                        html += '</div>'
+                    });
+                }else {
+                    html += '<p style="color:green;">✓ No defects detected! </p> ';
+                }
+
+                resultsDiv.innerHTML = html;
+                resultDiv.style.display = 'block';
+            }
+
+            function logout() {
+                localStorage.removeItem('session_id');
+                window.location.href = '/login-page';
+            }
+        </script>
+    </body>
+</html>
